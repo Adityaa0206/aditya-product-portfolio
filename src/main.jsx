@@ -195,10 +195,33 @@ function App() {
 }
 
 function ResumeVisual() {
-  return <div className="resume-window"><div className="window-head"><span/><span/><span/><small>Candidate overview</small></div><div className="resume-content"><div className="resume-side"><div className="avatar">JD</div><b>Candidate profile</b><i/><i/><i/></div><div className="resume-main"><div className="skeleton wide"/><div className="skeleton mid"/><div className="score-row"><div><small>ROLE MATCH</small><b>Structured review</b></div><span className="score-pill">AI assisted</span></div><div className="skeleton wide"/><div className="skeleton short"/><div className="resume-bottom"><span>Skills</span><span>Experience</span><span>Education</span></div></div></div><div className="resume-foot"><span><i/> Structured output</span><span>Human review matters</span></div></div>;
+  return <div className="resume-dashboard">
+    <div className="dash-top"><div><span className="dash-kicker">TALENT INTELLIGENCE</span><b>Candidate review</b></div><span className="dash-chip purple-chip">AI-assisted</span></div>
+    <div className="dash-metrics">
+      <div><small>WORKFLOW</small><b>Profile intake</b><span className="metric-sub">Structured parsing</span></div>
+      <div><small>DECISION</small><b>Needs review</b><span className="metric-sub">Human in the loop</span></div>
+      <div><small>OUTPUT</small><b>Role fit</b><span className="metric-sub">Evidence-led summary</span></div>
+    </div>
+    <div className="match-panel"><div className="panel-title"><b>Candidate signals</b><span>Illustrative view</span></div>
+      <div className="signal-row"><span>Skills alignment</span><i><em style={{width:"86%"}}/></i><b>Strong</b></div>
+      <div className="signal-row"><span>Relevant experience</span><i><em style={{width:"68%"}}/></i><b>Review</b></div>
+      <div className="signal-row"><span>Role requirements</span><i><em style={{width:"78%"}}/></i><b>Good</b></div>
+    </div>
+    <div className="review-flow"><span>Resume</span><i/><span>AI extraction</span><i/><span className="flow-highlight">Human review</span></div>
+    <div className="dash-foot"><span><i/> Explainable signals</span><span>Illustrative dashboard · not live data</span></div>
+  </div>;
 }
 function BookingVisual() {
-  return <div className="booking-window"><div className="booking-head"><span>SEAT INVENTORY</span><span className="live-pill"><i/> LIVE STATE</span></div><div className="screen-label">SELECT YOUR SEAT</div><div className="seat-map">{Array.from({length:24},(_,i)=><span key={i} className={i===8||i===9?"seat locked":i===13?"seat selected":"seat"}>{i===8||i===9?"×":""}</span>)}</div><div className="seat-legend"><span><i className="available"/> Available</span><span><i className="locked"/> Temporarily locked</span><span><i className="selected"/> Selected</span></div><div className="booking-foot"><span>Temporary seat lock</span><b>60 sec</b></div></div>;
+  return <div className="booking-dashboard">
+    <div className="booking-dash-head"><div><span className="dash-kicker">RESERVATION OPERATIONS</span><b>Seat availability</b></div><span className="dash-chip teal-chip">Redis · MySQL</span></div>
+    <div className="booking-stats"><div><small>SEAT STATE</small><b>Live inventory</b></div><div><small>LOCK WINDOW</small><b>60 seconds</b></div><div><small>DATA LAYER</small><b>Cache + DB</b></div></div>
+    <div className="seat-panel"><div className="panel-title"><b>Choose your seats</b><span>Illustrative layout</span></div><div className="screen-bar">SCREEN</div>
+      <div className="seat-map">{Array.from({length:24},(_,i)=><span key={i} className={i===8||i===9?"seat locked":i===13?"seat selected":"seat"}>{i===8||i===9?"×":""}</span>)}</div>
+      <div className="seat-legend"><span><i className="available"/> Available</span><span><i className="locked"/> Locked</span><span><i className="selected"/> Selected</span></div>
+    </div>
+    <div className="booking-flow"><span className="booking-step active-step">Select</span><i/><span className="booking-step">Hold</span><i/><span className="booking-step">Confirm</span></div>
+    <div className="dash-foot"><span><i/> Temporary seat lock</span><span>System concept · not live inventory</span></div>
+  </div>;
 }
 
 createRoot(document.getElementById("root")).render(<App/>);
