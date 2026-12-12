@@ -30,8 +30,8 @@
 <div class="layout">
 <section class="panel left">
 <div class="restaurant"><div class="foodicon">🍲</div><div><h2>The Bowl Company</h2><p>North Indian · 25–30 min · 4.2 ★</p></div><span class="tag">VERIFIED</span></div>
-<div class="item"><div class="dish">🍛</div><div class="iteminfo"><b>Paneer Rice Bowl</b><small>Regular · serves 1</small></div><div class="price">₹179</div><div class="qty"><button aria-label="Decrease quantity" onclick="changeQty(-1)">−</button><span id="qty">1</span><button aria-label="Increase quantity" onclick="changeQty(1)">+</button></div></div>
-<div class="item"><div class="dish">🥘</div><div class="iteminfo"><b>Dal Makhani Bowl</b><small>Regular · serves 1</small></div><div class="price">₹149</div><div class="qty"><button aria-label="Decrease quantity" onclick="changeQty(-1)">−</button><span id="qty2">1</span><button aria-label="Increase quantity" onclick="changeQty(1)">+</button></div></div>
+<div class="item"><div class="dish">🍛</div><div class="iteminfo"><b>Paneer Rice Bowl</b><small>Regular · serves 1</small></div><div class="price">₹275</div><div class="qty"><button aria-label="Decrease quantity" onclick="changeQty(-1)">−</button><span id="qty">1</span><button aria-label="Increase quantity" onclick="changeQty(1)">+</button></div></div>
+<div class="item"><div class="dish">🥘</div><div class="iteminfo"><b>Dal Makhani Bowl</b><small>Regular · serves 1</small></div><div class="price">₹225</div><div class="qty"><button aria-label="Decrease quantity" onclick="changeQty(-1)">−</button><span id="qty2">1</span><button aria-label="Increase quantity" onclick="changeQty(1)">+</button></div></div>
 <p class="note">Demo controls: change item quantity to see the bill update.</p>
 <div class="update" id="update"><h3>⚠ Your delivery fee has changed</h3><p>The delivery fee increased by ₹20. We’ve updated your bill. Please review the new total before continuing. You won’t be charged the revised amount without your confirmation.</p></div>
 <div class="transparency"><div class="check">✓</div><div><b>No surprise charges</b><p>All applicable charges and discounts are shown before you place the order.</p></div></div>
@@ -39,16 +39,16 @@
 <aside class="panel right">
 <div class="summaryhead"><h2>Bill details</h2><span>ITEMISED TOTAL</span></div>
 <div class="breakdown">
-<div class="line"><span>Item total</span><strong id="subtotal">₹328</strong></div>
+<div class="line"><span>Item total</span><strong id="subtotal">₹500</strong></div>
 <div class="line"><span>Taxes</span><strong id="taxes">₹25</strong></div>
 <div class="line"><span>Delivery fee <span class="pill" id="feeTag">standard</span></span><strong id="delivery">₹30</strong></div>
 <div class="line"><span>Packaging charges</span><strong id="packaging">₹10</strong></div>
 <div class="line"><span>Platform fee</span><strong id="platform">₹5</strong></div>
 <div class="line discount"><span>Discount applied</span><strong id="discount">−₹50</strong></div>
-<div class="line total"><span>To pay</span><strong id="total">₹348</strong></div>
+<div class="line total"><span>To pay</span><strong id="total">₹520</strong></div>
 </div>
 <div class="estimate">The final payable amount is calculated using the latest applicable charges. Any change is highlighted for your review.</div>
-<button class="primary" id="continueBtn" onclick="continueCheckout()">Review and continue · <span id="buttonTotal">₹348</span></button>
+<button class="primary" id="continueBtn" onclick="continueCheckout()">Review and continue · <span id="buttonTotal">₹520</span></button>
 <div class="status" id="status" role="status" aria-live="polite"></div>
 <div class="simulator"><b>Prototype scenario</b><p>Simulate a delivery-fee change after the customer has already reviewed the bill.</p><button id="simulateBtn" onclick="simulateFeeChange()">Simulate delivery fee increase (+₹20) →</button></div>
 </aside>
@@ -58,7 +58,7 @@
 <script>
 let qty=1, fee=30, discount=50, needsReview=false, acceptedChange=false, paid=false;
 const money=n=>'₹'+n;
-function calculate(){const subtotal=179*qty+149*qty;const taxes=Math.round(subtotal*0.0762);const packaging=10;const platform=5;const total=subtotal+taxes+fee+packaging+platform-discount;return{subtotal,taxes,packaging,platform,total};}
+function calculate(){const subtotal=275*qty+225*qty;const taxes=Math.round(subtotal*0.05);const packaging=10;const platform=5;const total=subtotal+taxes+fee+packaging+platform-discount;return{subtotal,taxes,packaging,platform,total};}
 function render(){const x=calculate();document.getElementById('qty').textContent=qty;document.getElementById('qty2').textContent=qty;document.getElementById('subtotal').textContent=money(x.subtotal);document.getElementById('taxes').textContent=money(x.taxes);document.getElementById('delivery').textContent=money(fee);document.getElementById('packaging').textContent=money(x.packaging);document.getElementById('platform').textContent=money(x.platform);document.getElementById('discount').textContent='−'+money(discount);document.getElementById('total').textContent=money(x.total);document.getElementById('buttonTotal').textContent=money(x.total);document.getElementById('feeTag').textContent=fee===50?'updated':'standard';document.getElementById('continueBtn').disabled=paid;}
 function showStatus(type,title,message){const el=document.getElementById('status');el.className='status show '+type;el.innerHTML='<strong>'+title+'</strong>'+message;}
 function changeQty(delta){if(paid)return;qty=Math.max(1,Math.min(5,qty+delta));discount=qty===1?50:Math.round(50*qty);needsReview=true;acceptedChange=false;document.getElementById('update').classList.add('show');showStatus('warn','Order updated','Your item quantity changed. Review the refreshed bill before continuing.');render();}
