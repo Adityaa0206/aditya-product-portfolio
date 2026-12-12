@@ -46,6 +46,24 @@ const projects = [
     linkLabel: "View repository",
     accent: "mint",
     artifact: "System trade-offs"
+  },
+  {
+    number: "03",
+    type: "CONSUMER PRODUCT · PM CASE STUDY",
+    title: "Swiggy Price Clarity",
+    summary: "An independent product proposal exploring how clearer itemised charges and updated payable totals could reduce price uncertainty during checkout.",
+    problem: "Customers may find it difficult to understand the full payable amount when fees, taxes, packaging charges, and discounts appear across the ordering journey.",
+    approach: [
+      "Used public secondary research to frame a price-transparency opportunity; no Swiggy internal data or proprietary interviews are claimed.",
+      "Created a PRD, user flow, low-fidelity wireframes, Jira backlog, and an interactive checkout prototype.",
+      "Designed a measurement plan and phased experiment proposal with conversion, billing-trust, and contribution-margin guardrails."
+    ],
+    stack: ["PRD", "Jira", "Prototype", "Experiment design"],
+    status: "Independent case study",
+    link: "/swiggy-price-clarity/",
+    linkLabel: "Open interactive prototype",
+    accent: "peach",
+    artifact: "Checkout transparency"
   }
 ];
 
@@ -136,7 +154,7 @@ function App() {
                     </div>
                   </div>
                   <div className="project-art">
-                    {p.number === "01" ? <ResumeVisual/> : <BookingVisual/>}
+                    {p.number === "01" ? <ResumeVisual/> : p.number === "02" ? <BookingVisual/> : <PriceClarityVisual/>}
                     <span className="art-label">{p.artifact}</span>
                   </div>
                 </div>
@@ -221,6 +239,17 @@ function BookingVisual() {
     </div>
     <div className="booking-flow"><span className="booking-step active-step">Select</span><i/><span className="booking-step">Hold</span><i/><span className="booking-step">Confirm</span></div>
     <div className="dash-foot"><span><i/> Temporary seat lock</span><span>System concept · not live inventory</span></div>
+  </div>;
+}
+
+
+function PriceClarityVisual() {
+  return <div className="price-clarity-dashboard">
+    <div className="booking-dash-head"><div><span className="dash-kicker">CHECKOUT EXPERIENCE</span><b>Know your total</b></div><span className="dash-chip" style={{background:"#fff0df",color:"#b75b0a"}}>PRICE CLARITY</span></div>
+    <div className="price-mini-total"><small>ESTIMATED PAYABLE TOTAL</small><strong>₹520</strong><span>All charges shown upfront</span></div>
+    <div className="price-mini-lines"><div><span>Item subtotal</span><b>₹500</b></div><div><span>Taxes + fees</span><b>₹70</b></div><div><span>Discount</span><b>−₹50</b></div></div>
+    <div className="price-mini-alert">Fee changes are explained before payment</div>
+    <div className="dash-foot"><span><i/> Updated total review</span><span>Illustrative prototype</span></div>
   </div>;
 }
 
