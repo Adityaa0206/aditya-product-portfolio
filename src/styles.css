@@ -57,3 +57,24 @@
 .booking-flow>i{background:#a9d9cb}
 .mint .dash-foot>span:first-child{color:#238a76}
 @media(max-width:600px){.project-art{min-height:275px;padding:12px}.resume-dashboard,.booking-dashboard{padding:11px}.signal-row{grid-template-columns:83px 1fr 34px}.dash-foot{font-size:5px}.review-flow,.booking-flow{gap:5px}.review-flow span,.booking-step{padding:5px 6px}}
+
+
+.project-card.peach{background:linear-gradient(115deg,#fff 0%,#fff 53%,#fff7ef 100%);border-color:#f3e1d0}
+.project-card.peach:before{background:linear-gradient(90deg,#f28a35,#ffc17c)}
+.peach .project-art{background:radial-gradient(circle at 90% 10%,#ffe0c0 0,transparent 42%),linear-gradient(135deg,#fff1e4,#fff8ef)}
+.peach .project-main h3{color:#78421f}
+.peach .tag{background:#fff0df;color:#a85a20}
+.peach .project-link{color:#c66a22}
+.price-clarity-dashboard{width:min(100%,310px);background:#fff;border:1px solid #f0e4d8;border-radius:10px;padding:15px;box-shadow:0 15px 35px rgba(80,54,32,.09)}
+.price-clarity-dashboard .booking-dash-head{display:flex;justify-content:space-between;align-items:center}
+.price-clarity-dashboard .booking-dash-head>div{display:flex;flex-direction:column;gap:5px}
+.price-clarity-dashboard .booking-dash-head b{font-size:12px;color:#36302b}
+.price-clarity-dashboard .dash-kicker{font-size:7px;letter-spacing:1px;color:#a18b78}
+.price-mini-total{background:#fff7ef;border:1px solid #f6e3d1;border-radius:8px;padding:13px;margin-top:14px;display:flex;flex-direction:column;gap:4px}
+.price-mini-total small{font-size:7px;letter-spacing:.8px;color:#9c795b}
+.price-mini-total strong{font:800 25px Manrope;color:#78421f}
+.price-mini-total span{font-size:8px;color:#8c7b6b}
+.price-mini-lines{padding:9px 2px}
+.price-mini-lines>div{display:flex;justify-content:space-between;padding:5px 0;font-size:8px;color:#82776e}
+.price-mini-lines b{color:#423a34}
+.price-mini-alert{border-top:1px solid #f1e9e2;padding:10px 0 3px;font-size:8px;color:#a45b25}
