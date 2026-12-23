@@ -13,21 +13,23 @@ const LINKEDIN = "https://www.linkedin.com/in/aditya-yadav-900184368";
 const projects = [
   {
     number: "01",
-    type: "AI PRODUCT · FULL-STACK PROJECT",
+    type: "AI PRODUCT · DEPLOYED APPLICATION",
     title: "Smart Resume Screener",
-    summary: "Exploring how AI can make resume evaluation more structured, explainable, and useful for an early-stage screening workflow.",
-    problem: "Recruiters reviewing large applicant pools need a faster way to extract relevant candidate information and compare profiles against role requirements.",
+    summary: "A deployed AI-assisted application that turns uploaded resumes into structured candidate profiles and role-aligned screening results for human review.",
+    problem: "Initial resume reviews can be repetitive and difficult to compare consistently. This project explores how AI can help organise candidate information and surface role-relevant signals without replacing recruiter judgement.",
     approach: [
-      "Built a working application using Node.js, TypeScript, OpenAI API, Zod and Prisma.",
-      "Designed structured input and validation flows, with a demo mode for predictable evaluation.",
-      "Used the project to explore where AI assistance helps and where human review remains essential."
+      "Built a React and TypeScript frontend with a Node.js, Express and TypeScript backend.",
+      "Integrated the Gemini API for AI-powered resume analysis, with Zod validation and Prisma-backed PostgreSQL storage.",
+      "Deployed the frontend on Vercel and backend on Render, using Neon for the database; included a clearly identified demo/fallback mode."
     ],
-    stack: ["Node.js", "TypeScript", "OpenAI API", "Zod", "Prisma"],
-    status: "Working project",
-    link: "https://github.com/Adityaa0206/smart-resume-screener",
-    linkLabel: "View repository",
+    stack: ["React", "TypeScript", "Node.js", "Gemini API", "PostgreSQL", "Prisma", "Zod"],
+    status: "Live demo",
+    link: "https://smart-resume-screener-pearl-kappa.vercel.app/",
+    linkLabel: "Try live application",
+    repoLink: "https://github.com/Adityaa0206/smart-resume-screener",
+    repoLabel: "View GitHub repository",
     accent: "lavender",
-    artifact: "AI-assisted workflow"
+    artifact: "AI-assisted screening"
   },
   {
     number: "02",
@@ -150,6 +152,7 @@ function App() {
                     <div className="tag-row">{p.stack.map(t => <span className="tag" key={t}>{t}</span>)}</div>
                     <div className="project-actions">
                       <a href={p.link} target="_blank" rel="noreferrer" className="project-link">{p.linkLabel} <ArrowUpRight size={15}/></a>
+                      {p.repoLink && <a href={p.repoLink} target="_blank" rel="noreferrer" className="project-link project-repo-link">{p.repoLabel} <Github size={14}/></a>}
                       <button className="detail-button" onClick={() => setActiveProject(activeProject === p.number ? null : p.number)}>{activeProject === p.number ? "Close details" : "Product breakdown"} <ChevronRight size={15}/></button>
                     </div>
                   </div>
